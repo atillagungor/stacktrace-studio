@@ -99,16 +99,6 @@ body {
   border-left: 1px solid currentColor;
 }
 
-.pill {
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.05rem 0.4rem;
-  border-radius: 999px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  color: var(--text-faint);
-}
 
 /* ---------- Header ---------- */
 .header {
@@ -215,22 +205,6 @@ body {
 .note { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; }
 .note--warn { color: var(--warn); }
 .note--bad { color: var(--bad); }
-
-.notice {
-  display: flex;
-  gap: 0.6rem;
-  margin-top: 1rem;
-  padding: 0.8rem 1rem;
-  font-size: 0.875rem;
-  color: var(--text-dim);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 10px;
-  animation: rise 0.25s ease both;
-}
-.notice svg { flex: none; margin-top: 2px; color: var(--accent); }
-.notice strong { color: var(--text); }
 
 /* ---------- Examples ---------- */
 .examples {
@@ -449,7 +423,6 @@ details.section > .section__head--toggle .section__title { margin-right: auto; }
 @media (max-width: 600px) {
   .header__inner { padding: 0.6rem 0.9rem; }
   .header__actions { gap: 0.25rem; }
-  .header__actions .pill { display: none; }
 }
 
 /* ---------- History ---------- */

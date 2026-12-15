@@ -4,8 +4,8 @@ Update at the end of every meaningful session. Keep only the latest state, not a
 
 ## Last session: 2026-12-15 — Phase 6 (Quality), first pass
 
-**Done:** contrast fixed to WCAG AA (dark/light `--text-faint`, light `--warn`, `--accent-strong`; primary hover no longer swaps to a low-contrast color); focus moves to `<main>` on screen change (HomePage); result/history titles are `h1`, result container has `role="region"`; header `<nav>` without a label became a `div`; editor file name no longer wraps at 360px; 4 performance tests for 20k-char inputs. Checked 360px by screenshot (iframe in headless Chrome, since headless has a ~500px minimum window): home, result, history in dark theme. 178 tests, build green.
-**Not done:** light theme at 360px, Safari/Firefox, screen reader and keyboard-only walkthrough, skip link, component tests (would need testing-library + jsdom: ask first), native review of Turkish texts, README screenshot (docs/assets/hero.png).
+**Done:** contrast fixed to WCAG AA (dark/light `--text-faint`, light `--warn`, `--accent-strong`; primary hover no longer swaps to a low-contrast color); focus moves to `<main>` on screen change (HomePage); result/history titles are `h1`, result container has `role="region"`; header `<nav>` without a label became a `div`; editor file name no longer wraps at 360px; 4 performance tests for 20k-char inputs. Checked 360px by screenshot (iframe in headless Chrome, since headless has a ~500px minimum window): home, result, history in dark theme. 187 tests (component tests added: jsdom, Testing Library), build green. Removed dead CSS (`.pill`, `.notice`).
+**Not done:** light theme at 360px, Safari/Firefox, screen reader and keyboard-only walkthrough, skip link, native review of Turkish texts, README screenshot (docs/assets/hero.png).
 **Git:** uncommitted; the owner commits manually.
 
 ## Next step

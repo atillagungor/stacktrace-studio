@@ -66,7 +66,7 @@ Future AI features are NOT part of this roadmap. See `docs/FUTURE_FEATURES.md`.
 - [ ] Manual browser check of the history screen (not done yet)
 
 ## Phase 6 — Quality
-- [-] Unit tests (input utils, engine, parser, locale, history storage, analyze performance; no component tests)
+- [x] Unit and component tests (input utils, engine, parser, locale, history storage, analyze performance; HomePage flow and HistoryPanel with Testing Library)
 - [x] Error pattern tests (each pattern must match its own sample)
 - [x] Parser tests (all formats, robustness, performance)
 - [x] Responsive checks (360px in Chrome: home, result, history; dark theme. Light theme and Safari/Firefox not checked)

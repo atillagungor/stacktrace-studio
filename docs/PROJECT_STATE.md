@@ -20,14 +20,15 @@ Last updated: 2026-12-15 (end of Phase 5 session)
 - Analysis texts: English lives on each pattern; Turkish in `analyzer/locale/tr/*.ts` keyed by pattern id. `analyze(input, lang)` is deterministic, so the UI re-runs it on language change.
 - `ErrorAnalysis.facts` is structured (`Fact {kind, value, detail}`); labels come from the dictionaries.
 - History: `src/services/historyStorage.ts` (key `sts.history.v1`, `{version, entries}`; stores original input + title snapshot + technology + timestamp; max 50 entries / 400k chars; dedupes identical input; never throws). UI in `src/features/history/HistoryPanel.tsx`, opened from the header button (state lives in `App`, rendered by `HomePage`). Saved when Analyze is clicked; opening an entry re-runs `analyze` and does not re-save.
-- Tests (174): input utils, engine, parser, locale (translation parity), dictionaries, history storage.
+- Tests (187): component tests use `// @vitest-environment jsdom` at the top of a `*.test.tsx` file (default environment is node).
+- Tests: input utils, engine, parser, locale (translation parity), dictionaries, history storage, HomePage flow, HistoryPanel.
 - README rewritten for GitHub (badges, feature table, example, roadmap, contributing). Placeholder comment at the top for a screenshot.
 
 ## What does NOT exist yet
-- Quality pass (Phase 6). No component tests.
+- Finished Phase 6 items: keyboard-only and screen reader walkthrough, light theme at 360px, Safari/Firefox.
 
 ## Dependencies
-Runtime: react, react-dom, lucide-react. Dev: vite, @vitejs/plugin-react, typescript, vitest, @types/react(-dom).
+Runtime: react, react-dom, lucide-react. Dev: vite, @vitejs/plugin-react, typescript, vitest, jsdom, @testing-library/react, @testing-library/user-event, @types/react(-dom).
 
 ## Notes
 - No external network requests anywhere in the app.
