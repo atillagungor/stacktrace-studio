@@ -30,6 +30,14 @@ export interface StackFrame {
   raw: string;
 }
 
+/** A verified fact read directly from the input. Language-neutral; the UI supplies the label. */
+export interface Fact {
+  kind: "firstLine" | "errorType" | "errorCode" | "matched" | "frames" | "firstUserFrame";
+  value: string;
+  /** frames: number of non-library frames. firstUserFrame: function name. */
+  detail?: string;
+}
+
 export interface ErrorAnalysis {
   title: string;
   category: string;
@@ -43,7 +51,7 @@ export interface ErrorAnalysis {
   confidence: Confidence;
   summary: string;
   /** Facts read directly from the input (error type, code, matched text). Verified. */
-  facts: string[];
+  facts: Fact[];
   /** Hypotheses, not verified facts. The UI must label them as such. */
   possibleCauses: string[];
   solutions: string[];

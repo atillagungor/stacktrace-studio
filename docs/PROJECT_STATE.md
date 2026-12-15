@@ -1,6 +1,6 @@
 # Project State
 
-Last updated: 2026-12-15 (end of Phase 2 session)
+Last updated: 2026-12-15 (end of Phase 4 / i18n session)
 
 ## Commands
 - `npm install` · `npm run dev` · `npm run build` (typecheck + build) · `npm test` · `npm run preview`
@@ -15,12 +15,15 @@ Last updated: 2026-12-15 (end of Phase 2 session)
   37 patterns in `patterns/*.ts` (one file per technology, ordered in `patterns/index.ts`).
 - Stack trace parser `src/features/analyzer/stack/parseStackFrames.ts`: `parseStackFrames`, `firstUserFrame`, `formatLocation`.
   One small line parser per format; order matters (Java before .NET before V8). Lines over 1000 chars are skipped (ReDoS guard).
-- Minimal result view `AnalysisResult.tsx`: summary, verified facts, stack trace list (library frames dimmed), possible causes (not verified), solutions, prevention, badges.
-- Tests (85): `src/utils/input.test.ts`, `analyze.test.ts`, `stack/parseStackFrames.test.ts`.
+- Result screen `analyzer/result/` (`ResultView`, `StackViewer`, `format.ts`): replaces the input screen; hero card, numbered solution steps, collapsible causes/prevention, stack viewer (library runs collapsed), verified facts, collapsed original error, per-section copy + copy whole analysis as Markdown. Two columns on desktop, one on mobile.
+- i18n: `src/i18n/` (en.ts is the source of keys, tr.ts must match; `useI18n()` gives `t`, `lang`, `setLang`). Language saved as `sts.lang`.
+- Analysis texts: English lives on each pattern; Turkish in `analyzer/locale/tr/*.ts` keyed by pattern id. `analyze(input, lang)` is deterministic, so the UI re-runs it on language change.
+- `ErrorAnalysis.facts` is structured (`Fact {kind, value, detail}`); labels come from the dictionaries.
+- Tests (161): input utils, engine, parser, locale (translation parity), dictionaries.
 - README rewritten for GitHub (badges, feature table, example, roadmap, contributing). Placeholder comment at the top for a screenshot.
 
 ## What does NOT exist yet
-- Full result screen: copy buttons, Original Error section, 2-column layout, file grouping in the stack viewer. History.
+- History (Phase 5). Quality pass (Phase 6).
 - History button in the header is disabled ("Soon").
 
 ## Dependencies

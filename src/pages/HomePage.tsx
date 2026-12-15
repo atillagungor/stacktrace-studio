@@ -1,44 +1,42 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Lock } from "lucide-react";
 import { analyze } from "../features/analyzer/analyze";
-import { AnalysisResult } from "../features/analyzer/AnalysisResult";
 import { ErrorInput } from "../features/analyzer/ErrorInput";
+import { ResultView } from "../features/analyzer/result/ResultView";
 import { ExampleChips } from "../features/examples/ExampleChips";
-import type { ErrorAnalysis } from "../types/analysis";
+import { useI18n } from "../i18n";
 
 export function HomePage() {
+  const { t, lang } = useI18n();
   const [input, setInput] = useState("");
-  const [analysis, setAnalysis] = useState<ErrorAnalysis | null>(null);
-  const resultRef = useRef<HTMLDivElement>(null);
+  // The text that was analyzed. null = input screen. The result is derived from it, so it follows the language.
+  const [analyzed, setAnalyzed] = useState<string | null>(null);
+  const analysis = useMemo(() => (analyzed === null ? null : analyze(analyzed, lang)), [analyzed, lang]);
 
   useEffect(() => {
-    if (analysis) resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [analysis]);
+    window.scrollTo({ top: 0 });
+  }, [analyzed === null]);
 
   return (
-    <main className="home">
-      <section className="hero">
-        <h1 className="hero__title">
-          Understand Errors. <span className="grad">Fix Faster.</span>
-        </h1>
-        <p className="hero__sub">Paste your error and let us explain it.</p>
-      </section>
+    <main className={analysis ? "home home--wide" : "home"}>
+      {analysis ? (
+        <ResultView analysis={analysis} onBack={() => setAnalyzed(null)} />
+      ) : (
+        <>
+          <section className="hero">
+            <h1 className="hero__title">
+              Understand Errors. <span className="grad">Fix Faster.</span>
+            </h1>
+            <p className="hero__sub">{t("hero.sub")}</p>
+          </section>
 
-      <ErrorInput value={input} onChange={setInput} onAnalyze={() => setAnalysis(analyze(input))} />
-
-      <ExampleChips
-        onSelect={(ex) => {
-          setInput(ex.text);
-          setAnalysis(null);
-        }}
-      />
-
-      <div ref={resultRef} className="result-anchor">
-        {analysis && <AnalysisResult analysis={analysis} />}
-      </div>
+          <ErrorInput value={input} onChange={setInput} onAnalyze={() => setAnalyzed(input)} />
+          <ExampleChips onSelect={(ex) => setInput(ex.text)} />
+        </>
+      )}
 
       <p className="privacy">
-        <Lock size={13} /> Everything runs in your browser. Your error text is never uploaded.
+        <Lock size={13} /> {t("privacy.note")}
       </p>
     </main>
   );

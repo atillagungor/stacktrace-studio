@@ -6,13 +6,13 @@ export const javascriptPatterns: ErrorPattern[] = [
     technologies: ["JavaScript", "TypeScript"],
     match: [
       /Cannot (read|set) propert(?:y|ies) of (undefined|null)(?: \((?:reading|setting) '([^']*)'\))?/,
-      /(undefined|null) is not an object \(evaluating '([^']*)'\)/,
+      /()(undefined|null) is not an object \(evaluating '(?:[^']*\.)?([^'.]*)'\)/, // empty group 1 keeps group numbers aligned with the first regex
     ],
     title: "TypeError: Cannot access a property of undefined/null",
     category: "Type error",
     severity: "error",
     summary:
-      "The code tried to {1} a property ('{3}') on a value that is {2}. Only objects have properties, so the engine threw.",
+      "The code tried to access the property '{3}' of a value that is {2}. Only objects have properties, so the engine threw.",
     possibleCauses: [
       "Data has not arrived yet (async fetch, state not initialized) when the code runs.",
       "An API response has a different shape than expected, so a nested field is missing.",

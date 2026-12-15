@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { ClipboardPaste, Eraser, Sparkles, TriangleAlert } from "lucide-react";
+import { useI18n } from "../../i18n";
 import { MAX_CHARS, getInputStatus } from "../../utils/input";
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export function ErrorInput({ value, onChange, onAnalyze }: Props) {
+  const { t } = useI18n();
   const ref = useRef<HTMLTextAreaElement>(null);
   const [pasteError, setPasteError] = useState<string | null>(null);
   const status = getInputStatus(value);
@@ -21,7 +23,7 @@ export function ErrorInput({ value, onChange, onAnalyze }: Props) {
       onChange(text);
       ref.current?.focus();
     } catch {
-      setPasteError("Clipboard access was blocked. Click the box and press Ctrl+V instead.");
+      setPasteError(t("input.pasteBlocked"));
       ref.current?.focus();
     }
   }
@@ -41,10 +43,10 @@ export function ErrorInput({ value, onChange, onAnalyze }: Props) {
         <span className="editor__title">error-output.txt</span>
         <div className="editor__tools">
           <button className="btn btn--ghost btn--sm" onClick={handlePaste}>
-            <ClipboardPaste size={14} /> Paste
+            <ClipboardPaste size={14} /> {t("input.paste")}
           </button>
           <button className="btn btn--ghost btn--sm" onClick={handleClear} disabled={value.length === 0}>
-            <Eraser size={14} /> Clear
+            <Eraser size={14} /> {t("input.clear")}
           </button>
         </div>
       </div>
@@ -60,11 +62,11 @@ export function ErrorInput({ value, onChange, onAnalyze }: Props) {
         onKeyDown={(e) => {
           if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && canAnalyze) onAnalyze();
         }}
-        placeholder="Paste your terminal error here..."
+        placeholder={t("input.placeholder")}
         spellCheck={false}
         autoCapitalize="off"
         autoCorrect="off"
-        aria-label="Error output"
+        aria-label={t("input.aria")}
       />
 
       <div className="editor__foot">
@@ -74,12 +76,12 @@ export function ErrorInput({ value, onChange, onAnalyze }: Props) {
           </span>
           {status === "near-limit" && (
             <span className="note note--warn">
-              <TriangleAlert size={13} /> Getting long. Trim unrelated output for a better result.
+              <TriangleAlert size={13} /> {t("input.nearLimit")}
             </span>
           )}
           {status === "too-long" && (
             <span className="note note--bad">
-              <TriangleAlert size={13} /> Too long to analyze. Keep the error and the stack trace only.
+              <TriangleAlert size={13} /> {t("input.tooLong")}
             </span>
           )}
           {pasteError && (
@@ -89,7 +91,7 @@ export function ErrorInput({ value, onChange, onAnalyze }: Props) {
           )}
         </div>
         <button className="btn btn--primary" onClick={onAnalyze} disabled={!canAnalyze}>
-          <Sparkles size={16} /> Analyze Error
+          <Sparkles size={16} /> {t("input.analyze")}
           <kbd className="hide-sm">Ctrl ↵</kbd>
         </button>
       </div>

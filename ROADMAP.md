@@ -38,14 +38,24 @@ Future AI features are NOT part of this roadmap. See `docs/FUTURE_FEATURES.md`.
 - [x] Library vs. own-code frames (`isLibrary`), first non-library frame shown as a fact
 
 ## Phase 4 — Analysis Results
-- [-] Error summary (minimal view exists)
-- [-] Technology badge (minimal view exists)
-- [-] Confidence level (minimal view exists)
-- [-] Possible causes (minimal view exists)
-- [-] Suggested solutions (minimal view exists)
-- [-] Stack trace viewer (simple list with dimmed library frames; no file grouping / copy yet)
-- [ ] Copy actions
-- [ ] Two-column layout, Original Error section
+- [x] Error summary (hero card with severity, badges, summary)
+- [x] Technology badge
+- [x] Confidence level
+- [x] Possible causes (collapsible, marked not verified)
+- [x] Suggested solutions (numbered steps)
+- [x] Stack trace viewer (first own-code frame highlighted, library runs collapsed, file name emphasized)
+- [x] Copy actions (per section + whole analysis as Markdown)
+- [x] Two-column layout (single column on mobile), Original Error section
+- [x] Result screen replaces the input (back button), no long scrolling
+- [-] Manual check on real devices / browsers (Chrome desktop + 390px viewport checked by screenshot; Safari/Firefox not)
+
+## Language support (TR / EN)
+- [x] UI language switch (TR / EN), saved in LocalStorage, follows browser language on first visit
+- [x] Turkish explanations for all 37 error patterns (error input itself stays English)
+- [x] Analysis re-renders in the new language instantly
+- [x] Tests: every pattern has a Turkish text with the same structure and placeholders
+- [ ] Review of the Turkish texts by a native speaker / community
+- [ ] More languages (the structure allows it: `src/i18n/`, `analyzer/locale/`)
 
 ## Phase 5 — History
 - [ ] LocalStorage

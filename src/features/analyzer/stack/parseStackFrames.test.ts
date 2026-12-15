@@ -186,7 +186,8 @@ describe("integration with analyze()", () => {
   it("fills stackFrames and adds the first non-library frame as a fact", () => {
     const r = analyze(EXAMPLES.find((e) => e.id === "javascript")!.text);
     expect(r.stackFrames).toHaveLength(3);
-    expect(r.facts).toContain("First non-library frame: src/services/user.ts:24:15 in getUserName");
+    expect(r.facts).toContainEqual({ kind: "firstUserFrame", value: "src/services/user.ts:24:15", detail: "getUserName" });
+    expect(r.facts).toContainEqual({ kind: "frames", value: "3", detail: "3" });
   });
 
   it("finds frames in every example", () => {

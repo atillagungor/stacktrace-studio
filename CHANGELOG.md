@@ -19,5 +19,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer.
 - Stack trace list in the result view.
 - README rewritten for GitHub.
 
+- New result screen: hero card with severity, numbered solution steps, collapsible causes and prevention, stack viewer that highlights your first own-code frame and collapses library frames, found-in-input facts, collapsed original error. Two columns on desktop, one on mobile. The input screen is replaced by the result, with a back button.
+- Copy buttons per section and "Copy as Markdown" for the whole analysis.
+- Turkish / English language switch (UI and all explanations). The error text you paste stays as it is.
+
+### Fixed
+- Safari-style message `undefined is not an object (evaluating ...)` produced a garbled summary.
+
 ### Not yet implemented
-- Full results view (copy actions, two-column layout, Original Error section), history.
+- History.

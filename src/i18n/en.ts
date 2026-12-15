@@ -1,0 +1,67 @@
+// English UI strings. `{name}` placeholders are filled by t(key, { name }).
+// tr.ts must define exactly the same keys (enforced by the compiler).
+export const en = {
+  "nav.home": "StackTrace Studio home",
+  "nav.history": "History",
+  "nav.soon": "Soon",
+  "nav.historyTitle": "History arrives in a later phase",
+  "nav.theme": "Toggle theme",
+  "nav.toLight": "Switch to light theme",
+  "nav.toDark": "Switch to dark theme",
+  "nav.language": "Language",
+
+  "hero.sub": "Paste your error and let us explain it.",
+  "privacy.note": "Everything runs in your browser. Your error text is never uploaded.",
+  "examples.label": "Try an example:",
+
+  "input.paste": "Paste",
+  "input.clear": "Clear",
+  "input.placeholder": "Paste your terminal error here...",
+  "input.aria": "Error output",
+  "input.analyze": "Analyze Error",
+  "input.nearLimit": "Getting long. Trim unrelated output for a better result.",
+  "input.tooLong": "Too long to analyze. Keep the error and the stack trace only.",
+  "input.pasteBlocked": "Clipboard access was blocked. Click the box and press Ctrl+V instead.",
+
+  "result.aria": "Analysis result",
+  "result.new": "Analyze another error",
+  "result.copy": "Copy",
+  "result.copied": "Copied",
+  "result.copyAll": "Copy as Markdown",
+  "result.solutions": "Suggested solutions",
+  "result.whereToStart": "Where to start",
+  "result.causes": "Possible causes",
+  "result.unverified": "not verified",
+  "result.noCauses": "No causes are listed because this error is not in the known patterns. Guessing would be misleading.",
+  "result.prevention": "How to prevent it",
+  "result.stack": "Stack trace",
+  "result.parsed": "parsed",
+  "result.facts": "Found in your input",
+  "result.verified": "verified",
+  "result.original": "Original error",
+  "result.guess": "Technology detection is a best guess; the input has little evidence for it.",
+  "result.showLib": "Show {n} library frames",
+  "result.hideLib": "Hide {n} library frames",
+  "result.startHere": "start here",
+  "result.anonymous": "(anonymous)",
+  "result.steps": "{n} steps",
+
+  "conf.high": "High confidence",
+  "conf.medium": "Medium confidence",
+  "conf.low": "Low confidence",
+  "sev.error": "Error",
+  "sev.warning": "Warning",
+  "sev.info": "Info",
+
+  "fact.firstLine": "First line",
+  "fact.errorType": "Error type",
+  "fact.errorCode": "Error code",
+  "fact.matched": "Matched text",
+  "fact.frames": "Stack frames",
+  "fact.framesValue": "{n} found, {m} in non-library code",
+  "fact.firstUserFrame": "First non-library frame",
+  "fact.firstUserFrameValue": "{loc} in {fn}",
+} as const;
+
+export type Key = keyof typeof en;
+export type Dict = Record<Key, string>;

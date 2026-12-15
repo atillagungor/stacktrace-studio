@@ -22,6 +22,8 @@ Do not add dependencies (Tailwind, Redux, UI kits...) without a real need. Ask f
   Keep "possible causes" visibly separate from verified facts.
 - Plain CSS with the theme variables in `src/styles/global.css`. Both light and dark must work.
 - Keyboard accessible, visible focus, responsive down to 360px.
+- Every user-visible string goes through `t()` with keys in BOTH `src/i18n/en.ts` and `tr.ts`. No hardcoded UI text.
+- A new error pattern needs its Turkish text in `analyzer/locale/tr/` (tests fail otherwise).
 
 ## Security and privacy
 - Error text never leaves the browser. No analytics, no external requests, no CDN fonts/scripts.

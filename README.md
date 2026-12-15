@@ -28,8 +28,8 @@ Paste an error or stack trace. Get a clear explanation, the likely causes and st
 
 ---
 
-> **Status: early development.** The analysis engine and the stack trace parser work today.
-> The full results screen and history are on the [roadmap](ROADMAP.md). Feedback and new error patterns are welcome.
+> **Status: early development.** The analysis engine, stack trace parser, results screen and TR/EN support work today.
+> History and the quality pass are on the [roadmap](ROADMAP.md). Feedback and new error patterns are welcome.
 
 ## Why?
 
@@ -48,7 +48,9 @@ No account. No API key. No upload. Your error text never leaves your browser.
 | 📍 **Stack trace parser** | Extracts function, file, line and column from JS/Node, Python, Java, .NET and PHP traces, and separates your code from library frames. |
 | 🧪 **Facts vs. hypotheses** | What was *found in your input* is kept apart from *possible causes*, which are labeled as not verified. |
 | 🚫 **No made-up answers** | If an error is not in the known patterns, it tells you so and gives general debugging guidance instead of guessing. |
+| 🌍 **Turkish and English** | Switch the whole interface and every explanation between TR and EN. The error you paste stays as it is. |
 | 🌗 **Dark and light themes** | Developer-tool look with a responsive layout. |
+| 📋 **Copy anything** | Copy a single section or the whole analysis as Markdown for an issue, PR or chat. |
 | 🧩 **Easy to extend** | Every known error is one data record. Adding a pattern needs no engine changes. |
 
 ## 🧠 How it works
@@ -68,7 +70,7 @@ StackTrace Studio shows:
 - **Found in your input:** error type `TypeError`, first non-library frame `src/services/user.ts:24:15` in `getUserName`
 - **Possible causes** *(not verified)*: data not loaded yet, unexpected API response shape, a function that returned `undefined`...
 - **Suggested solutions:** open that line, find which value is `undefined`, fix the source, guard with `?.` if it can be missing
-- **Stack trace:** your frames highlighted, `node_modules` frames dimmed
+- **Stack trace:** your first own-code frame marked "start here", `node_modules` and runtime frames collapsed
 
 It is a **rule-based engine**: regular expressions, error codes and known exception names, all running in your browser.
 No AI model is involved, so results are fast, predictable and work offline.
@@ -128,7 +130,8 @@ The build is a plain static folder. Host it on **Cloudflare Pages** or **GitHub 
 | 1 | Main UI: input, examples, themes, responsive | ✅ Done |
 | 2 | Error analysis engine | ✅ Done |
 | 3 | Stack trace parser | ✅ Done |
-| 4 | Full results screen: copy actions, stack viewer, two-column layout | 🚧 In progress |
+| 4 | Results screen: two-column layout, stack viewer, copy actions | ✅ Done |
+| – | Turkish / English support | ✅ Done |
 | 5 | History (LocalStorage) | ⏳ Planned |
 | 6 | Quality: tests, accessibility, performance | ⏳ Planned |
 | 7 | Public release: screenshots, deployment | ⏳ Planned |
@@ -156,7 +159,7 @@ The easiest way to help is **adding an error pattern**. A pattern is one record 
 }
 ```
 
-Every pattern must match its own `sample`; the test suite checks that. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+Add the Turkish text in `src/features/analyzer/locale/tr/` too. Every pattern must match its own `sample` and have a Turkish text with the same structure; the test suite checks both. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 Please do not invent explanations: if unsure, leave it out or lower the confidence.
 
 ## 🏗️ Tech stack

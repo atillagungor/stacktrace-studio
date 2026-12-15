@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { EXAMPLES } from "../examples/examples";
-import { UNKNOWN_SUMMARY, analyze } from "./analyze";
+import { analyze } from "./analyze";
+import { ENGINE_TEXT } from "./locale/engine";
 import { PATTERNS } from "./patterns";
 import { detectTechnologies } from "./technology";
 
@@ -44,7 +45,7 @@ describe("analyze", () => {
 
   it("reports facts taken from the input", () => {
     const r = analyze("Program.cs(7,9): error CS0246: The type or namespace name 'Foo' could not be found");
-    expect(r.facts).toContain("Error code: CS0246");
+    expect(r.facts).toContainEqual({ kind: "errorCode", value: "CS0246" });
     expect(r.summary).toContain("'Foo'");
   });
 
@@ -52,8 +53,8 @@ describe("analyze", () => {
     const r = analyze("Something weird happened: flux capacitor overload");
     expect(r.matchedPatternId).toBeNull();
     expect(r.confidence).toBe("low");
-    expect(r.summary).toBe(UNKNOWN_SUMMARY);
-    expect(r.summary.startsWith("Bu hata henüz tanımlı hata desenleri arasında bulunamadı.")).toBe(true);
+    expect(r.summary).toBe(ENGINE_TEXT.en.unknownSummary);
+    expect(analyze("flux capacitor overload", "tr").summary).toBe("Bu hata henüz tanımlı hata desenleri arasında bulunamadı.");
     expect(r.possibleCauses).toEqual([]);
     expect(r.solutions.length).toBeGreaterThan(0);
     expect(r.technology).toBe("General / Unknown");

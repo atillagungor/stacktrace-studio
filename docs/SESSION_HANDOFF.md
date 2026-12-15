@@ -2,20 +2,18 @@
 
 Update at the end of every meaningful session. Keep only the latest state, not a diary.
 
-## Last session: 2026-12-15 — Phase 3 (stack trace parser) + README
+## Last session: 2026-12-15 — Phase 4 (results screen) + TR/EN language support
 
-**Done:** parser for V8, Firefox/Safari, Python, Java, .NET, PHP and compiler locations; `isLibrary` flag; first non-library frame as a fact; simple stack list in the result view; README rewritten. 85 tests, build green.
-**Found by tests:** Node appends " {" to the last frame line when it prints the error object; handled.
-**Not done:** full results screen (Phase 4), history (Phase 5). UI not yet checked in a real browser (responsive, both themes).
-**Git:** repo github.com/atillagungor/stacktrace-studio. Phase 2 was pushed by the owner; Phase 3 + README are uncommitted. The owner commits manually.
-**Decisions to revisit:** unknown-error message is Turkish + English while the UI is English (i18n?). README has a commented placeholder for a hero screenshot (docs/assets/hero.png).
+**Done:** new result screen (replaces the input, two columns, steps, collapsible sections, stack viewer, copy buttons, Markdown export); TR/EN UI + Turkish texts for all 37 patterns; Safari-style null access message fixed (group order bug). 161 tests, build green. Checked with headless Chrome screenshots (desktop dark/light, 390px mobile), language switch and copy button work, no console errors.
+**Not done:** history (Phase 5), quality/accessibility pass (Phase 6), Safari/Firefox check, native review of Turkish texts, README screenshot (placeholder at the top, docs/assets/hero.png).
+**Git:** repo github.com/atillagungor/stacktrace-studio. Everything from this session is uncommitted. The owner commits manually.
 
 ## Next step
-Phase 4 — Analysis Results screen:
-1. Two-column layout (analysis left, stack trace right; stacked on mobile).
-2. "Original Error" section and per-section copy buttons (clipboard with fallback).
-3. Stack viewer polish: highlight first non-library frame, group/collapse library frames.
-4. Back-to-input flow (keep input visible or scroll up), then update ROADMAP Phase 4 items.
+Phase 5 — History:
+1. `src/services/` LocalStorage wrapper (versioned key, try/catch, size cap).
+2. Store the original input + timestamp + title + technology (not the translated text; re-run `analyze(input, lang)` when opening so it follows the language).
+3. History panel/page: list, open, delete one, clear all. Enable the header button.
+4. Tests for the storage service (corrupt data, quota errors).
 
 ## Continue on another machine
 1. `git clone <repo-url>` (or `git pull` if already cloned)
