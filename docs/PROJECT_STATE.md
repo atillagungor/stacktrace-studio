@@ -13,11 +13,14 @@ Last updated: 2026-12-15 (end of Phase 2 session)
 - Shared types `ErrorAnalysis` / `StackFrame` / `Technology` in `src/types/analysis.ts`.
 - Engine in `src/features/analyzer/`: `analyze(input)` (analyze.ts), `detectTechnologies` (technology.ts),
   37 patterns in `patterns/*.ts` (one file per technology, ordered in `patterns/index.ts`).
-- Minimal result view `AnalysisResult.tsx`: summary, verified facts, possible causes (not verified), solutions, prevention, badges.
-- Tests (57): `src/utils/input.test.ts`, `src/features/analyzer/analyze.test.ts`.
+- Stack trace parser `src/features/analyzer/stack/parseStackFrames.ts`: `parseStackFrames`, `firstUserFrame`, `formatLocation`.
+  One small line parser per format; order matters (Java before .NET before V8). Lines over 1000 chars are skipped (ReDoS guard).
+- Minimal result view `AnalysisResult.tsx`: summary, verified facts, stack trace list (library frames dimmed), possible causes (not verified), solutions, prevention, badges.
+- Tests (85): `src/utils/input.test.ts`, `analyze.test.ts`, `stack/parseStackFrames.test.ts`.
+- README rewritten for GitHub (badges, feature table, example, roadmap, contributing). Placeholder comment at the top for a screenshot.
 
 ## What does NOT exist yet
-- Stack trace parser (`stackFrames` is always `[]`), full result screen (copy buttons, stack viewer, Original Error section, 2-column layout), history.
+- Full result screen: copy buttons, Original Error section, 2-column layout, file grouping in the stack viewer. History.
 - History button in the header is disabled ("Soon").
 
 ## Dependencies

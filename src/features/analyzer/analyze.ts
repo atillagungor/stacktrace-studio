@@ -1,5 +1,6 @@
-import type { Confidence, ErrorAnalysis, Technology } from "../../types/analysis";
+import type { Confidence, ErrorAnalysis, StackFrame, Technology } from "../../types/analysis";
 import { PATTERNS, type ErrorPattern } from "./patterns";
+import { firstUserFrame, formatLocation, parseStackFrames } from "./stack/parseStackFrames";
 import { detectTechnologies } from "./technology";
 
 /** Shown when no known pattern matches. The first sentence is required wording. */
@@ -24,7 +25,7 @@ function truncate(s: string, max = 140): string {
 }
 
 /** Facts that are read directly from the input; nothing is inferred here. */
-function extractFacts(text: string, matchedText: string | null): string[] {
+function extractFacts(text: string, matchedText: string | null, frames: StackFrame[]): string[] {
   const facts: string[] = [];
   const firstLine = text.split("\n").find((l) => l.trim().length > 0);
   if (firstLine) facts.push(`First line: ${truncate(firstLine)}`);
@@ -38,6 +39,14 @@ function extractFacts(text: string, matchedText: string | null): string[] {
   if (code) facts.push(`Error code: ${code[1]}`);
 
   if (matchedText) facts.push(`Matched text: "${truncate(matchedText, 100)}"`);
+
+  if (frames.length > 0) {
+    facts.push(`Stack frames found: ${frames.length} (${frames.filter((f) => !f.isLibrary).length} in non-library code)`);
+    const first = firstUserFrame(frames);
+    if (first) {
+      facts.push(`First non-library frame: ${formatLocation(first)}${first.functionName ? ` in ${first.functionName}` : ""}`);
+    }
+  }
   return facts;
 }
 
@@ -66,6 +75,7 @@ export function analyze(input: string): ErrorAnalysis {
   const text = input.replace(/\r\n?/g, "\n");
   const detection = detectTechnologies(text);
   const found = findPattern(text);
+  const stackFrames = parseStackFrames(text);
 
   if (!found) {
     const technologies: Technology[] = detection.technologies.length
@@ -80,11 +90,11 @@ export function analyze(input: string): ErrorAnalysis {
       severity: "info",
       confidence: "low",
       summary: UNKNOWN_SUMMARY,
-      facts: extractFacts(text, null),
+      facts: extractFacts(text, null, stackFrames),
       possibleCauses: [],
       solutions: GENERIC_SOLUTIONS,
       prevention: [],
-      stackFrames: [],
+      stackFrames,
       originalInput: input,
       matchedPatternId: null,
     };
@@ -119,11 +129,11 @@ export function analyze(input: string): ErrorAnalysis {
     severity: pattern.severity,
     confidence,
     summary: fill(pattern.summary, groups),
-    facts: extractFacts(text, matchedText),
+    facts: extractFacts(text, matchedText, stackFrames),
     possibleCauses: pattern.possibleCauses.map((s) => fill(s, groups)),
     solutions: pattern.solutions.map((s) => fill(s, groups)),
     prevention: pattern.prevention.map((s) => fill(s, groups)),
-    stackFrames: [], // Phase 3
+    stackFrames,
     originalInput: input,
     matchedPatternId: pattern.id,
   };

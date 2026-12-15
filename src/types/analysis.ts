@@ -24,6 +24,8 @@ export interface StackFrame {
   filePath?: string;
   line?: number;
   column?: number;
+  /** True for runtime, framework or dependency frames (node_modules, System.*, java.*, site-packages...). */
+  isLibrary: boolean;
   /** The raw line this frame was parsed from. */
   raw: string;
 }

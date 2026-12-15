@@ -1,5 +1,6 @@
-import { CircleAlert, Lightbulb, ShieldCheck, TriangleAlert, Wrench } from "lucide-react";
+import { CircleAlert, Layers, Lightbulb, ShieldCheck, TriangleAlert, Wrench } from "lucide-react";
 import type { ErrorAnalysis } from "../../types/analysis";
+import { formatLocation } from "./stack/parseStackFrames";
 
 interface Props {
   analysis: ErrorAnalysis;
@@ -48,6 +49,22 @@ export function AnalysisResult({ analysis: a }: Props) {
               <li key={f}>{f}</li>
             ))}
           </ul>
+        </div>
+      )}
+
+      {a.stackFrames.length > 0 && (
+        <div className="card">
+          <h3 className="card__title">
+            <Layers size={15} /> Stack trace <span className="tag">parsed</span>
+          </h3>
+          <ol className="frames">
+            {a.stackFrames.map((f, i) => (
+              <li key={i} className={f.isLibrary ? "frame frame--lib" : "frame"}>
+                <span className="frame__fn">{f.functionName ?? "(anonymous)"}</span>
+                <span className="frame__loc">{formatLocation(f)}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       )}
 

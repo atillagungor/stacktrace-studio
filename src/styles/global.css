@@ -333,3 +333,11 @@ body {
 .list li::marker { color: var(--text-faint); }
 .list--mono { list-style: none; padding: 0; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; color: var(--text-dim); }
 .list--mono li { overflow-wrap: anywhere; }
+
+/* Stack frames */
+.frames { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; }
+.frame { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; padding: 0.3rem 0.5rem; border-radius: 6px; border-left: 2px solid var(--accent); background: var(--surface-2); }
+.frame__fn { color: var(--text); font-weight: 600; }
+.frame__loc { color: var(--text-dim); overflow-wrap: anywhere; }
+.frame--lib { border-left-color: var(--border-strong); background: transparent; opacity: 0.6; }
+.frame--lib .frame__fn { font-weight: 400; }

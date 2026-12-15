@@ -2,18 +2,20 @@
 
 Update at the end of every meaningful session. Keep only the latest state, not a diary.
 
-## Last session: 2026-12-15 — Phase 2 (analysis engine)
+## Last session: 2026-12-15 — Phase 3 (stack trace parser) + README
 
-**Done:** rule-based engine (37 patterns, technology detection), Analyze wired to a minimal result view, 57 tests green, build green.
-**Not done:** stack trace parsing (Phase 3), full results screen (Phase 4), history (Phase 5). UI not yet checked in a real browser (responsive, both themes).
-**Git:** repo github.com/atillagungor/stacktrace-studio; Phase 0/1 pushed. Phase 2 changes are uncommitted; the owner commits manually.
-**Decision to revisit:** the unknown-error message is Turkish + English (required Turkish wording) while the UI is English. Decide on UI language / i18n later.
+**Done:** parser for V8, Firefox/Safari, Python, Java, .NET, PHP and compiler locations; `isLibrary` flag; first non-library frame as a fact; simple stack list in the result view; README rewritten. 85 tests, build green.
+**Found by tests:** Node appends " {" to the last frame line when it prints the error object; handled.
+**Not done:** full results screen (Phase 4), history (Phase 5). UI not yet checked in a real browser (responsive, both themes).
+**Git:** repo github.com/atillagungor/stacktrace-studio. Phase 2 was pushed by the owner; Phase 3 + README are uncommitted. The owner commits manually.
+**Decisions to revisit:** unknown-error message is Turkish + English while the UI is English (i18n?). README has a commented placeholder for a hero screenshot (docs/assets/hero.png).
 
 ## Next step
-Phase 3 — Stack Trace Parser:
-1. `src/features/analyzer/stack/`: one small parser per format (JS/Node, Python, Java, .NET, PHP).
-2. `parseStackFrames(text)` picks parsers by line shape and never throws.
-3. Fill `stackFrames` in `analyze()`; tests per format (the pattern samples are a good start).
+Phase 4 — Analysis Results screen:
+1. Two-column layout (analysis left, stack trace right; stacked on mobile).
+2. "Original Error" section and per-section copy buttons (clipboard with fallback).
+3. Stack viewer polish: highlight first non-library frame, group/collapse library frames.
+4. Back-to-input flow (keep input visible or scroll up), then update ROADMAP Phase 4 items.
 
 ## Continue on another machine
 1. `git clone <repo-url>` (or `git pull` if already cloned)

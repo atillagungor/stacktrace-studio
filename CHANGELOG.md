@@ -15,5 +15,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer.
 - Analyze button produces a result: summary, facts found in the input, possible causes (marked not verified), solutions, prevention tips, confidence.
 - Unknown errors get generic guidance instead of an invented explanation.
 
+- Stack trace parser: extracts function, file, line and column from V8 (Chrome/Node), Firefox/Safari, Python, Java/Kotlin, .NET and PHP traces and compiler locations. Marks library frames and reports the first frame in your own code.
+- Stack trace list in the result view.
+- README rewritten for GitHub.
+
 ### Not yet implemented
-- Stack trace parser, full results view (copy actions, stack viewer), history.
+- Full results view (copy actions, two-column layout, Original Error section), history.

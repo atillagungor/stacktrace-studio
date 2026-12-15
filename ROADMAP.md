@@ -30,11 +30,12 @@ Future AI features are NOT part of this roadmap. See `docs/FUTURE_FEATURES.md`.
 - [x] Analyze button wired to the engine (minimal result view)
 
 ## Phase 3 — Stack Trace Parser
-- [ ] Stack trace parsing
-- [ ] File path detection
-- [ ] Line/column extraction
-- [ ] Function name extraction
-- [ ] Multiple language formats
+- [x] Stack trace parsing (`stack/parseStackFrames.ts`, never throws, skips unknown lines)
+- [x] File path detection (Windows paths, URLs, node:internal, `<anonymous>`)
+- [x] Line/column extraction
+- [x] Function name extraction
+- [x] Multiple language formats (V8, Firefox/Safari, Python, Java/Kotlin, .NET, PHP, compiler locations)
+- [x] Library vs. own-code frames (`isLibrary`), first non-library frame shown as a fact
 
 ## Phase 4 — Analysis Results
 - [-] Error summary (minimal view exists)
@@ -42,7 +43,7 @@ Future AI features are NOT part of this roadmap. See `docs/FUTURE_FEATURES.md`.
 - [-] Confidence level (minimal view exists)
 - [-] Possible causes (minimal view exists)
 - [-] Suggested solutions (minimal view exists)
-- [ ] Stack trace viewer
+- [-] Stack trace viewer (simple list with dimmed library frames; no file grouping / copy yet)
 - [ ] Copy actions
 - [ ] Two-column layout, Original Error section
 
@@ -54,9 +55,9 @@ Future AI features are NOT part of this roadmap. See `docs/FUTURE_FEATURES.md`.
 - [ ] Clear all
 
 ## Phase 6 — Quality
-- [-] Unit tests (input utils + engine tested so far)
+- [-] Unit tests (input utils, engine, parser tested so far; no component tests)
 - [x] Error pattern tests (each pattern must match its own sample)
-- [ ] Parser tests
+- [x] Parser tests (all formats, robustness, performance)
 - [ ] Responsive checks
 - [ ] Accessibility
 - [ ] Performance

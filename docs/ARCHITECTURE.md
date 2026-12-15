@@ -48,8 +48,10 @@ Adding an error = adding a record (with a realistic `sample`) to the right file 
 Unmatched input returns a low-confidence "not found in known patterns" analysis.
 
 ## Stack trace parsers
-One small parser per format (JS/Node `at fn (file:line:col)`, Python `File "x", line N`, Java `at pkg.Class.method(File.java:N)`, .NET `at X in file:line N`).
-Parsers return what they can; unsupported lines are skipped, never throw.
+`src/features/analyzer/stack/parseStackFrames.ts`: one small line parser per format (V8, Firefox/Safari, Python, Java, .NET, PHP, compiler diagnostics).
+Each returns a frame or null; unsupported lines are skipped, nothing throws. Lines over 1000 chars are skipped to keep regexes cheap.
+To add a format: write a `LineParser`, add it to `PARSERS` (order matters, first match wins), add a test in `parseStackFrames.test.ts`.
+`isLibrary` marks runtime/dependency frames (node_modules, `node:`, site-packages, System.*, java.*, vendor/...). Extend `LIBRARY_FILE` / `LIBRARY_FUNCTION` for more.
 
 ## Theme
 CSS variables on `[data-theme]`. Theme is set in `index.html` before first paint, toggled in `src/utils/theme.ts`.
