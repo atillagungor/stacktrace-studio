@@ -21,6 +21,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer.
 - Stack trace parser: extracts function, file, line and column from V8 (Chrome/Node), Firefox/Safari, Python, Java/Kotlin, .NET and PHP traces and compiler locations. Marks library frames and reports the first frame in your own code.
 - Stack trace list in the result view.
 - README rewritten for GitHub.
+- 18 more C# compiler error patterns (CS0029, CS0266, CS1519, CS1002, CS1003/1026/1513/1514, CS1061, CS0117, CS0161, CS0165, CS0019, CS0120, CS0128/0136, CS1503, CS7036, CS8618, CS0122, CS0535, CS0234), matched by message text as well as by code so output without a code (old Visual Studio, Mono) is recognized. Turkish texts included.
 - Component tests for the home flow and history panel.
 - Accessibility: higher-contrast secondary text and warning color (AA), focus moves to the main area when the screen changes, one heading level 1 per screen.
 - Hero title follows the UI language; flat primary button; "Analyze another error" clears the editor.

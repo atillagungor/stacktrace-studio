@@ -4,6 +4,8 @@
 
 # StackTrace Studio
 
+**[Try it live → sts.atillaagungorr.workers.dev](https://sts.atillaagungorr.workers.dev/)**
+
 ### Understand Errors. Fix Faster.
 
 Paste an error or stack trace. Get a clear explanation, the likely causes and step-by-step fixes.<br />
@@ -28,7 +30,7 @@ Paste an error or stack trace. Get a clear explanation, the likely causes and st
 ---
 
 > **Status: v0.1, first public release.** Analysis engine, stack trace parser, results screen, history and TR/EN support all work.
-> The set of known errors is small (37 patterns) and grows with contributions. Feedback and new error patterns are welcome.
+> The set of known errors is still small (55 patterns, 20 of them C# compiler errors) and grows with contributions. Anything not recognized is reported as unknown instead of guessed. Feedback and new error patterns are welcome.
 
 ## Why?
 
@@ -79,7 +81,7 @@ No AI model is involved, so results are fast, predictable and work offline.
 
 | Area | Examples of recognized errors |
 |---|---|
-| **C# / .NET** | `NullReferenceException`, `IndexOutOfRangeException`, `InvalidOperationException`, `CS0246`, `CS0103` |
+| **C# / .NET** | `NullReferenceException`, `IndexOutOfRangeException`, `InvalidOperationException`, compiler errors such as `CS0029`, `CS0266`, `CS0246`, `CS0103`, `CS1002`, `CS1061`, `CS1519` (also matched when the code is missing from the output) |
 | **JavaScript / TypeScript** | `Cannot read properties of undefined`, `is not a function`, `ReferenceError`, `SyntaxError`, invalid JSON, module not found |
 | **Node.js** | `ECONNREFUSED`, `ENOENT`, `EADDRINUSE` |
 | **React** | Invalid hook call, objects as a React child, missing `key`, hydration mismatch |

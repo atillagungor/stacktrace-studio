@@ -1,4 +1,5 @@
 import type { Lang } from "../../../i18n";
+import { csharpCompilerTr } from "./tr/csharp-compiler";
 import { dotnetTr } from "./tr/dotnet";
 import { httpTr } from "./tr/http";
 import { javaTr } from "./tr/java";
@@ -14,6 +15,7 @@ import type { ErrorPattern } from "../patterns/types";
 /** Turkish pattern texts by pattern id. English lives on the pattern itself. */
 export const TR_TEXTS: PatternTexts = {
   ...dotnetTr,
+  ...csharpCompilerTr,
   ...javascriptTr,
   ...nodeTr,
   ...pythonTr,

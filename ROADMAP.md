@@ -20,7 +20,8 @@ Future AI features are NOT part of this roadmap. See `docs/FUTURE_FEATURES.md`.
 - [x] Example errors (C#, JavaScript, Python, Node.js, Java)
 
 ## Phase 2 — Error Analysis Engine
-- [x] Error detection (37 patterns: React, .NET, Node, JS, Python, Java, PHP, SQL, HTTP)
+- [x] Error detection (55 patterns: React, .NET and 18 C# compiler errors, Node, JS, Python, Java, PHP, SQL, HTTP)
+- [ ] Broader pattern coverage (most real-world errors are still "unknown"; add patterns for TypeScript compiler, Java compiler, Python syntax errors, npm/Docker/Git messages)
 - [x] Technology detection (weighted signatures, multi-technology, "best guess" flag)
 - [x] Pattern matching (data-driven, ordered, placeholders from captures)
 - [x] Error explanations
@@ -51,7 +52,7 @@ Future AI features are NOT part of this roadmap. See `docs/FUTURE_FEATURES.md`.
 
 ## Language support (TR / EN)
 - [x] UI language switch (TR / EN), saved in LocalStorage, follows browser language on first visit
-- [x] Turkish explanations for all 37 error patterns (error input itself stays English)
+- [x] Turkish explanations for all 55 error patterns (error input itself stays English)
 - [x] Analysis re-renders in the new language instantly
 - [x] Tests: every pattern has a Turkish text with the same structure and placeholders
 - [ ] Review of the Turkish texts by a native speaker / community

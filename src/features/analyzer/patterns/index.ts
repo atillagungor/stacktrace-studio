@@ -1,3 +1,4 @@
+import { csharpCompilerPatterns } from "./csharp-compiler";
 import { dotnetPatterns } from "./dotnet";
 import { httpPatterns } from "./http";
 import { javaPatterns } from "./java";
@@ -16,6 +17,7 @@ import type { ErrorPattern } from "./types";
 export const PATTERNS: ErrorPattern[] = [
   ...reactPatterns,
   ...dotnetPatterns,
+  ...csharpCompilerPatterns,
   ...nodePatterns,
   ...javascriptPatterns,
   ...pythonPatterns,

@@ -122,3 +122,49 @@ describe("analyze performance", () => {
     });
   }
 });
+
+describe("C# compiler errors in different output styles", () => {
+  const id = (s: string) => analyze(s).matchedPatternId;
+
+  it("recognizes Mono-style quotes (`string' to `int')", () => {
+    const r = analyze("prog.cs(9,17): error CS0029: Cannot implicitly convert type `string' to `int'");
+    expect(r.matchedPatternId).toBe("cs-0029-implicit-conversion");
+    expect(r.summary).toContain("'string'");
+    expect(r.summary).toContain("'int'");
+    expect(r.technology).toBe("C#");
+  });
+
+  it("recognizes old Visual Studio output without an error code", () => {
+    const r = analyze(
+      "[1ST:Error 1 Invalid token '(' in class, struct, or interface member declaration C:\\Users\\Alan\\Local\\Temporary Projects\\ConsoleApplication1\\Program.cs 10 23 ConsoleApplication",
+    );
+    expect(r.matchedPatternId).toBe("cs-1519-invalid-token");
+    expect(r.summary).toContain("'('");
+  });
+
+  it("recognizes messages without any code", () => {
+    expect(id("Cannot implicitly convert type 'string' to 'int'")).toBe("cs-0029-implicit-conversion");
+    expect(id("Use of unassigned local variable 'x'")).toBe("cs-0165-unassigned-variable");
+  });
+
+  it("recognizes codes without the message", () => {
+    expect(id("error CS1503")).toBe("cs-1503-argument-type");
+    expect(id("error CS0161")).toBe("cs-0161-not-all-paths-return");
+  });
+
+  it("picks the more specific pattern when two could match", () => {
+    expect(id("error CS0266: Cannot implicitly convert type 'double' to 'int'. An explicit conversion exists (are you missing a cast?)")).toBe(
+      "cs-0266-explicit-conversion",
+    );
+    expect(id("error CS1061: 'string' does not contain a definition for 'Foo' and no accessible extension method 'Foo' accepting a first argument of type 'string' could be found")).toBe(
+      "cs-1061-no-member",
+    );
+    expect(id("error CS0117: 'Console' does not contain a definition for 'Foo'")).toBe("cs-0117-no-member-static");
+  });
+
+  it("still says unknown for a compiler code that is not in the patterns", () => {
+    const r = analyze("Program.cs(3,1): error CS9999: Something nobody has a rule for");
+    expect(r.matchedPatternId).toBeNull();
+    expect(r.facts.some((f) => f.kind === "errorCode" && f.value === "CS9999")).toBe(true);
+  });
+});
