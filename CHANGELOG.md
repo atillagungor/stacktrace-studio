@@ -4,7 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
 ### Added
+- Release preparation: README screenshot, deployment notes, Content-Security-Policy and security headers for Cloudflare Pages (`public/_headers`, hash checked by a test), issue templates.
 - Project foundation: React, TypeScript, Vite, Vitest.
 - Main screen with terminal-style error input (paste, clear, character count, length limit and warning).
 - Example errors: C#, JavaScript, Python, Node.js, Java.

@@ -74,8 +74,8 @@ Future AI features are NOT part of this roadmap. See `docs/FUTURE_FEATURES.md`.
 - [x] Performance (analyze on 20k-char worst-case inputs, both languages, under 1 s in tests; bundle 108 kB gzip)
 
 ## Phase 7 — Public Release
-- [ ] README finalization
-- [ ] Screenshots
-- [ ] GitHub release preparation
-- [ ] Cloudflare Pages deployment
+- [x] README finalization
+- [x] Screenshots (`docs/assets/hero.png`, dark, English; light theme and Turkish shots not made)
+- [-] GitHub release preparation (CHANGELOG 0.1.0 section, issue templates, package metadata done; owner still needs to commit, tag v0.1.0 and publish the release)
+- [-] Cloudflare Pages deployment (`public/_headers` with CSP, tested locally with the real policy; the Pages project itself is not created)
 - [ ] Community release

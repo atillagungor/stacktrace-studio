@@ -5,6 +5,9 @@
   "private": true,
   "type": "module",
   "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/atillagungor/stacktrace-studio.git" },
+  "bugs": { "url": "https://github.com/atillagungor/stacktrace-studio/issues" },
+  "keywords": ["stack-trace", "error-analyzer", "debugging", "local-first", "react", "typescript"],
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

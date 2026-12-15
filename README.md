@@ -1,10 +1,5 @@
 <div align="center">
 
-<!--
-  SCREENSHOT / DEMO GIF GOES HERE (Phase 7). Suggested: docs/assets/hero.png at ~1200px wide, then:
-  <img src="docs/assets/hero.png" alt="StackTrace Studio screenshot" width="900" />
--->
-
 <img src="public/favicon.svg" alt="StackTrace Studio logo" width="72" height="72" />
 
 # StackTrace Studio
@@ -24,12 +19,16 @@ Paste an error or stack trace. Get a clear explanation, the likely causes and st
 
 [Features](#-features) · [How it works](#-how-it-works) · [Supported tech](#-supported-technologies) · [Quick start](#-quick-start) · [Roadmap](#-roadmap) · [Contributing](#-contributing)
 
+<br /><br />
+
+<img src="docs/assets/hero.png" alt="StackTrace Studio analyzing a TypeError: explanation, solution steps, parsed stack trace" width="900" />
+
 </div>
 
 ---
 
-> **Status: early development.** The analysis engine, stack trace parser, results screen and TR/EN support work today.
-> History and the quality pass are on the [roadmap](ROADMAP.md). Feedback and new error patterns are welcome.
+> **Status: v0.1, first public release.** Analysis engine, stack trace parser, results screen, history and TR/EN support all work.
+> The set of known errors is small (37 patterns) and grows with contributions. Feedback and new error patterns are welcome.
 
 ## Why?
 
@@ -50,6 +49,7 @@ No account. No API key. No upload. Your error text never leaves your browser.
 | 🚫 **No made-up answers** | If an error is not in the known patterns, it tells you so and gives general debugging guidance instead of guessing. |
 | 🌍 **Turkish and English** | Switch the whole interface and every explanation between TR and EN. The error you paste stays as it is. |
 | 🌗 **Dark and light themes** | Developer-tool look with a responsive layout. |
+| 🕘 **Local history** | Past analyses are kept in your browser only. Reopen, delete one, or clear everything. |
 | 📋 **Copy anything** | Copy a single section or the whole analysis as Markdown for an issue, PR or chat. |
 | 🧩 **Easy to extend** | Every known error is one data record. Adding a pattern needs no engine changes. |
 
@@ -97,7 +97,8 @@ The list grows through data, see [Contributing](#-contributing).
 
 - Analysis runs **entirely in your browser**. Your error text is never uploaded.
 - **No backend, no database, no account, no API key, no analytics, no external requests.**
-- History (coming) will live in your browser's LocalStorage only, and you will be able to clear it at any time.
+- History lives in your browser's LocalStorage only (last 50 analyses). You can delete entries or clear it at any time.
+- The hosted build ships a strict Content-Security-Policy (`public/_headers`) that blocks every network request from the page.
 - Error messages often contain tokens, connection strings or personal data. Any future export or share feature will mask secrets first.
 
 Details: [SECURITY.md](SECURITY.md).
@@ -118,9 +119,14 @@ npm run dev        # http://localhost:5173
 | `npm run dev` | Start the dev server |
 | `npm run build` | Type-check and build a static site into `dist/` |
 | `npm run preview` | Preview the production build |
-| `npm test` | Run the unit tests |
+| `npm test` | Run unit and component tests |
 
-The build is a plain static folder. Host it on **Cloudflare Pages** or **GitHub Pages**. No server needed.
+## 🌐 Deploying
+
+The build is a plain static folder (`dist/`, relative paths), so it works from any host or sub-path. No server needed.
+
+- **Cloudflare Pages** (recommended): connect the repo, build command `npm run build`, output directory `dist`. The security headers in `public/_headers` are applied automatically.
+- **GitHub Pages**: publish the contents of `dist/`. Headers are not supported there, so the CSP is not applied.
 
 ## 🗺️ Roadmap
 
@@ -132,9 +138,9 @@ The build is a plain static folder. Host it on **Cloudflare Pages** or **GitHub 
 | 3 | Stack trace parser | ✅ Done |
 | 4 | Results screen: two-column layout, stack viewer, copy actions | ✅ Done |
 | – | Turkish / English support | ✅ Done |
-| 5 | History (LocalStorage) | ⏳ Planned |
-| 6 | Quality: tests, accessibility, performance | ⏳ Planned |
-| 7 | Public release: screenshots, deployment | ⏳ Planned |
+| 5 | History (LocalStorage) | ✅ Done |
+| 6 | Quality: tests, accessibility, performance | ✅ First pass done |
+| 7 | Public release: screenshots, deployment | 🚧 In progress |
 
 Details and task-level status: [ROADMAP.md](ROADMAP.md). Optional AI features are a separate, opt-in idea and are *not* part
 of the Community roadmap: [docs/FUTURE_FEATURES.md](docs/FUTURE_FEATURES.md).

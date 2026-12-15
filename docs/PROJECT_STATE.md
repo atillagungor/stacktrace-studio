@@ -1,6 +1,6 @@
 # Project State
 
-Last updated: 2026-12-15 (end of Phase 5 session)
+Last updated: 2026-12-15 (Phase 7 preparation)
 
 ## Commands
 - `npm install` · `npm run dev` · `npm run build` (typecheck + build) · `npm test` · `npm run preview`
@@ -20,7 +20,8 @@ Last updated: 2026-12-15 (end of Phase 5 session)
 - Analysis texts: English lives on each pattern; Turkish in `analyzer/locale/tr/*.ts` keyed by pattern id. `analyze(input, lang)` is deterministic, so the UI re-runs it on language change.
 - `ErrorAnalysis.facts` is structured (`Fact {kind, value, detail}`); labels come from the dictionaries.
 - History: `src/services/historyStorage.ts` (key `sts.history.v1`, `{version, entries}`; stores original input + title snapshot + technology + timestamp; max 50 entries / 400k chars; dedupes identical input; never throws). UI in `src/features/history/HistoryPanel.tsx`, opened from the header button (state lives in `App`, rendered by `HomePage`). Saved when Analyze is clicked; opening an entry re-runs `analyze` and does not re-save.
-- Tests (187): component tests use `// @vitest-environment jsdom` at the top of a `*.test.tsx` file (default environment is node).
+- Hosting: `public/_headers` (CSP with `connect-src 'none'`, nosniff, no-referrer) is copied to `dist/` and used by Cloudflare Pages. It whitelists the inline theme script in `index.html` by sha256; `src/deploy.test.ts` fails with the new hash if that script changes. `.github/ISSUE_TEMPLATE/` has bug and pattern-request templates.
+- Tests (189): component tests use `// @vitest-environment jsdom` at the top of a `*.test.tsx` file (default environment is node).
 - Tests: input utils, engine, parser, locale (translation parity), dictionaries, history storage, HomePage flow, HistoryPanel.
 - README rewritten for GitHub (badges, feature table, example, roadmap, contributing). Placeholder comment at the top for a screenshot.
 

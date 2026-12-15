@@ -2,16 +2,17 @@
 
 Update at the end of every meaningful session. Keep only the latest state, not a diary.
 
-## Last session: 2026-12-15 — Phase 6 (Quality), first pass
+## Last session: 2026-12-15 — Phase 7 (release preparation)
 
-**Done:** contrast fixed to WCAG AA (dark/light `--text-faint`, light `--warn`, `--accent-strong`; primary hover no longer swaps to a low-contrast color); focus moves to `<main>` on screen change (HomePage); result/history titles are `h1`, result container has `role="region"`; header `<nav>` without a label became a `div`; editor file name no longer wraps at 360px; 4 performance tests for 20k-char inputs. Checked 360px by screenshot (iframe in headless Chrome, since headless has a ~500px minimum window): home, result, history in dark theme. 187 tests (component tests added: jsdom, Testing Library), build green. Removed dead CSS (`.pill`, `.notice`).
-**Not done:** light theme at 360px, Safari/Firefox, screen reader and keyboard-only walkthrough, skip link, native review of Turkish texts, README screenshot (docs/assets/hero.png).
+**Done:** README finalized (screenshot `docs/assets/hero.png`, status, history, deploy section, roadmap table); `public/_headers` with CSP + a test that keeps its script hash in sync; verified in headless Chrome with the real CSP (app works, no violations); issue templates; package.json repository/bugs/keywords; CHANGELOG 0.1.0 section. 189 tests, build green.
+**Not done (owner):** commit, tag `v0.1.0`, GitHub release, create the Cloudflare Pages project (build `npm run build`, output `dist`), enable GitHub private vulnerability reporting (SECURITY.md relies on it), community announcement.
+**Not done (other):** keyboard-only/screen reader walkthrough, light theme at 360px, Safari/Firefox, native review of Turkish texts, light/Turkish screenshots.
 **Git:** uncommitted; the owner commits manually.
 
 ## Next step
-1. Keyboard-only walkthrough in a real browser (tab order, focus ring on every control, Ctrl+Enter).
-2. Check light theme at 360px.
-3. Then Phase 7 — Public Release (README screenshot, GitHub release, Cloudflare Pages).
+1. Owner: commit, push, deploy to Cloudflare Pages, open the live URL and check the console for CSP violations.
+2. Add the live URL to README and the repo description.
+3. Remaining Phase 6 manual checks, then the community release.
 
 ## Continue on another machine
 1. `git clone <repo-url>` (or `git pull` if already cloned)
