@@ -63,7 +63,7 @@ export function ResultView({ analysis: a, onBack }: Props) {
   const firstLine = a.originalInput.split("\n").find((l) => l.trim())?.trim() ?? "";
 
   return (
-    <div className="rv" aria-label={t("result.aria")}>
+    <div className="rv" role="region" aria-label={t("result.aria")}>
       <div className="rv__bar">
         <button type="button" className="btn btn--ghost" onClick={onBack}>
           <ArrowLeft size={16} /> {t("result.new")}
@@ -79,7 +79,7 @@ export function ResultView({ analysis: a, onBack }: Props) {
           {SEVERITY_ICON[a.severity]}
         </span>
         <div className="rv__heroText">
-          <h2 className="rv__title">{a.title}</h2>
+          <h1 className="rv__title">{a.title}</h1>
           <div className="badges">
             {a.technologies.map((tech, i) => (
               <span key={tech} className={i === 0 ? "badge badge--accent" : "badge"}>

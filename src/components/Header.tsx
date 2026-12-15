@@ -21,7 +21,7 @@ export function Header({ theme, onToggleTheme, historyOpen, onToggleHistory }: P
           </span>
           <span className="brand__name">StackTrace Studio</span>
         </a>
-        <nav className="header__actions">
+        <div className="header__actions">
           <button
             type="button"
             className="btn btn--ghost"
@@ -42,7 +42,7 @@ export function Header({ theme, onToggleTheme, historyOpen, onToggleHistory }: P
           >
             {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
           </button>
-        </nav>
+        </div>
       </div>
     </header>
   );

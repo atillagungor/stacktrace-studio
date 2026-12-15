@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Lock } from "lucide-react";
 import { analyze } from "../features/analyzer/analyze";
 import { ErrorInput } from "../features/analyzer/ErrorInput";
@@ -21,9 +21,18 @@ export function HomePage({ historyOpen, onCloseHistory }: Props) {
   const [history, setHistory] = useState<HistoryEntry[]>(loadHistory);
   const analysis = useMemo(() => (analyzed === null ? null : analyze(analyzed, lang)), [analyzed, lang]);
 
+  // Move focus to <main> when the screen changes, so keyboard and screen reader users are not left on a removed button.
+  const mainRef = useRef<HTMLElement>(null);
+  const firstRender = useRef(true);
+  const view = historyOpen ? "history" : analysis ? "result" : "input";
   useEffect(() => {
     window.scrollTo({ top: 0 });
-  }, [analyzed === null, historyOpen]);
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    mainRef.current?.focus({ preventScroll: true });
+  }, [view]);
 
   // Reload when the panel opens, in case another tab changed the history.
   useEffect(() => {
@@ -49,7 +58,7 @@ export function HomePage({ historyOpen, onCloseHistory }: Props) {
   }
 
   return (
-    <main className={analysis || historyOpen ? "home home--wide" : "home"}>
+    <main ref={mainRef} tabIndex={-1} className={analysis || historyOpen ? "home home--wide" : "home"}>
       {historyOpen ? (
         <HistoryPanel
           entries={history}

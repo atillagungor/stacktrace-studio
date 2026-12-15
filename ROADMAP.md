@@ -66,12 +66,12 @@ Future AI features are NOT part of this roadmap. See `docs/FUTURE_FEATURES.md`.
 - [ ] Manual browser check of the history screen (not done yet)
 
 ## Phase 6 — Quality
-- [-] Unit tests (input utils, engine, parser tested so far; no component tests)
+- [-] Unit tests (input utils, engine, parser, locale, history storage, analyze performance; no component tests)
 - [x] Error pattern tests (each pattern must match its own sample)
 - [x] Parser tests (all formats, robustness, performance)
-- [ ] Responsive checks
-- [ ] Accessibility
-- [ ] Performance
+- [x] Responsive checks (360px in Chrome: home, result, history; dark theme. Light theme and Safari/Firefox not checked)
+- [-] Accessibility (contrast fixed to AA for text colors, focus moves to <main> on screen change, one h1 per screen, region role. Not done: screen reader test, keyboard-only walkthrough in a browser, skip link)
+- [x] Performance (analyze on 20k-char worst-case inputs, both languages, under 1 s in tests; bundle 108 kB gzip)
 
 ## Phase 7 — Public Release
 - [ ] README finalization

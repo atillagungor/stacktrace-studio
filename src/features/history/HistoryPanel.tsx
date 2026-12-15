@@ -22,9 +22,9 @@ export function HistoryPanel({ entries, onOpen, onDelete, onClear, onBack }: Pro
         <button type="button" className="btn btn--ghost" onClick={onBack}>
           <ArrowLeft size={16} /> {t("history.back")}
         </button>
-        <h2 id="hist-title" className="hist__title">
+        <h1 id="hist-title" className="hist__title">
           {t("history.title")} <span className="hist__count">{t("history.count", { n: entries.length })}</span>
-        </h2>
+        </h1>
         {entries.length > 0 &&
           (confirming ? (
             <span className="hist__confirm" role="alert">

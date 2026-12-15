@@ -104,3 +104,21 @@ describe("detectTechnologies", () => {
     expect(detectTechnologies("TypeError: boom").certain).toBe(false);
   });
 });
+
+describe("analyze performance", () => {
+  const MAX = 20_000;
+  const inputs: Record<string, string> = {
+    "20k of stack frames": ("    at fn (/app/src/file.js:10:5)\n").repeat(Math.ceil(MAX / 32)).slice(0, MAX),
+    "20k of one repeated char": "a".repeat(MAX),
+    "20k of mixed error words": "TypeError: x is not a function Exception NullPointerException ".repeat(Math.ceil(MAX / 60)).slice(0, MAX),
+    "20k of spaces and newlines": " \n".repeat(MAX / 2),
+  };
+  for (const [name, text] of Object.entries(inputs)) {
+    it(`finishes quickly on ${name}`, () => {
+      const start = performance.now();
+      analyze(text, "en");
+      analyze(text, "tr");
+      expect(performance.now() - start).toBeLessThan(1000);
+    });
+  }
+});

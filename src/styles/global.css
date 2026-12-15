@@ -8,9 +8,9 @@
   --border-strong: #323a4a;
   --text: #e8eaf0;
   --text-dim: #9aa3b5;
-  --text-faint: #6b7487;
+  --text-faint: #8089a0;
   --accent: #818cf8;
-  --accent-strong: #6366f1;
+  --accent-strong: #5457e0;
   --accent-contrast: #ffffff;
   --warn: #f5b84b;
   --bad: #f87171;
@@ -27,11 +27,11 @@
   --border-strong: #cdd3e1;
   --text: #151821;
   --text-dim: #566074;
-  --text-faint: #8791a5;
+  --text-faint: #667084;
   --accent: #4f46e5;
   --accent-strong: #4f46e5;
   --accent-contrast: #ffffff;
-  --warn: #b7791f;
+  --warn: #8a5a0b;
   --bad: #c53030;
   --shadow: 0 10px 40px rgba(30, 41, 80, 0.1);
   color-scheme: light;
@@ -88,7 +88,7 @@ body {
   padding: 0.55rem 1rem;
   font-weight: 600;
 }
-.btn--primary:hover:not(:disabled) { background: var(--accent); color: var(--accent-contrast); }
+.btn--primary:hover:not(:disabled) { opacity: 0.88; }
 .btn--primary:active:not(:disabled) { opacity: 0.85; }
 .btn--primary kbd {
   font: inherit;
@@ -474,3 +474,7 @@ details.section > .section__head--toggle .section__title { margin-right: auto; }
 .hist__preview { font-family: ui-monospace, Consolas, monospace; font-size: 0.75rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hist__del { align-self: stretch; color: var(--text-dim); }
 .hist__del:hover { color: var(--bad); border-color: var(--bad); }
+
+/* <main> receives programmatic focus on screen changes; no ring needed there. */
+main:focus { outline: none; }
+.editor__title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
