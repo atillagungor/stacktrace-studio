@@ -1,11 +1,19 @@
-import { useState } from "react";
-import { Info, Lock } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Lock } from "lucide-react";
+import { analyze } from "../features/analyzer/analyze";
+import { AnalysisResult } from "../features/analyzer/AnalysisResult";
 import { ErrorInput } from "../features/analyzer/ErrorInput";
 import { ExampleChips } from "../features/examples/ExampleChips";
+import type { ErrorAnalysis } from "../types/analysis";
 
 export function HomePage() {
   const [input, setInput] = useState("");
-  const [analyzeClicked, setAnalyzeClicked] = useState(false);
+  const [analysis, setAnalysis] = useState<ErrorAnalysis | null>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (analysis) resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [analysis]);
 
   return (
     <main className="home">
@@ -16,32 +24,18 @@ export function HomePage() {
         <p className="hero__sub">Paste your error and let us explain it.</p>
       </section>
 
-      <ErrorInput
-        value={input}
-        onChange={(v) => {
-          setInput(v);
-          setAnalyzeClicked(false);
-        }}
-        // The analysis engine is Phase 2. Until then we say so instead of faking a result.
-        onAnalyze={() => setAnalyzeClicked(true)}
-      />
-
-      {analyzeClicked && (
-        <div className="notice" role="status">
-          <Info size={16} />
-          <div>
-            <strong>Analysis engine is not built yet.</strong> It arrives in Phase 2 of the roadmap. Your
-            input was not sent anywhere.
-          </div>
-        </div>
-      )}
+      <ErrorInput value={input} onChange={setInput} onAnalyze={() => setAnalysis(analyze(input))} />
 
       <ExampleChips
         onSelect={(ex) => {
           setInput(ex.text);
-          setAnalyzeClicked(false);
+          setAnalysis(null);
         }}
       />
+
+      <div ref={resultRef} className="result-anchor">
+        {analysis && <AnalysisResult analysis={analysis} />}
+      </div>
 
       <p className="privacy">
         <Lock size={13} /> Everything runs in your browser. Your error text is never uploaded.

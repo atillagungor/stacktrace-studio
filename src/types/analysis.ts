@@ -1,7 +1,23 @@
-// Shared data model for analysis results. The engine itself arrives in Phase 2.
+// Shared data model for analysis results.
 
 export type Severity = "info" | "warning" | "error";
 export type Confidence = "high" | "medium" | "low";
+
+export const TECHNOLOGIES = [
+  "C#",
+  ".NET",
+  "JavaScript",
+  "TypeScript",
+  "Node.js",
+  "Python",
+  "Java",
+  "PHP",
+  "SQL",
+  "React",
+  "General / Unknown",
+] as const;
+
+export type Technology = (typeof TECHNOLOGIES)[number];
 
 export interface StackFrame {
   functionName?: string;
@@ -15,13 +31,23 @@ export interface StackFrame {
 export interface ErrorAnalysis {
   title: string;
   category: string;
-  technology: string;
+  /** Primary technology. */
+  technology: Technology;
+  /** All related technologies, primary first. */
+  technologies: Technology[];
+  /** False when the technology is a best guess. The UI must say so. */
+  technologyCertain: boolean;
   severity: Severity;
   confidence: Confidence;
   summary: string;
+  /** Facts read directly from the input (error type, code, matched text). Verified. */
+  facts: string[];
   /** Hypotheses, not verified facts. The UI must label them as such. */
   possibleCauses: string[];
   solutions: string[];
+  prevention: string[];
   stackFrames: StackFrame[];
   originalInput: string;
+  /** Id of the matched pattern, or null when the error is not in the known patterns. */
+  matchedPatternId: string | null;
 }

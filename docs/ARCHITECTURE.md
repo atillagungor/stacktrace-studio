@@ -8,7 +8,7 @@ src/
   components/        shared UI (Header, ...)
   pages/             HomePage (later: result view)
   features/
-    analyzer/        ErrorInput now; engine + patterns in Phase 2
+    analyzer/        ErrorInput, AnalysisResult, analyze.ts, technology.ts, patterns/ (one file per technology)
     examples/        example error data + chips
     history/         Phase 5
   services/          storage and other I/O wrappers (e.g. LocalStorage)
@@ -40,7 +40,11 @@ interface ErrorPattern {
   solutions: string[];
 }
 ```
-Adding an error = adding a record + a test with a realistic sample. No engine changes.
+Adding an error = adding a record (with a realistic `sample`) to the right file in `src/features/analyzer/patterns/`. No engine changes.
+- Order matters: first match wins. Put specific patterns before generic ones (`patterns/index.ts`).
+- Text fields may use `{1}`, `{2}`... filled from the capture groups of the first matching regex.
+- `analyze.test.ts` checks every pattern against its own `sample`, which catches shadowing between patterns.
+- Confidence is "high" by default, "medium" for generic patterns or when the rest of the text points to another technology.
 Unmatched input returns a low-confidence "not found in known patterns" analysis.
 
 ## Stack trace parsers

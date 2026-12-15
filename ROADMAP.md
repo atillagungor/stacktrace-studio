@@ -20,12 +20,14 @@ Future AI features are NOT part of this roadmap. See `docs/FUTURE_FEATURES.md`.
 - [x] Example errors (C#, JavaScript, Python, Node.js, Java)
 
 ## Phase 2 — Error Analysis Engine
-- [ ] Error detection
-- [ ] Technology detection
-- [ ] Pattern matching
-- [ ] Error explanations
-- [ ] Possible causes
-- [ ] Suggested solutions
+- [x] Error detection (37 patterns: React, .NET, Node, JS, Python, Java, PHP, SQL, HTTP)
+- [x] Technology detection (weighted signatures, multi-technology, "best guess" flag)
+- [x] Pattern matching (data-driven, ordered, placeholders from captures)
+- [x] Error explanations
+- [x] Possible causes (labeled "not verified", separate from facts)
+- [x] Suggested solutions
+- [x] Unknown errors: no invented explanation, generic guidance
+- [x] Analyze button wired to the engine (minimal result view)
 
 ## Phase 3 — Stack Trace Parser
 - [ ] Stack trace parsing
@@ -35,13 +37,14 @@ Future AI features are NOT part of this roadmap. See `docs/FUTURE_FEATURES.md`.
 - [ ] Multiple language formats
 
 ## Phase 4 — Analysis Results
-- [ ] Error summary
-- [ ] Technology badge
-- [ ] Confidence level
-- [ ] Possible causes
-- [ ] Suggested solutions
+- [-] Error summary (minimal view exists)
+- [-] Technology badge (minimal view exists)
+- [-] Confidence level (minimal view exists)
+- [-] Possible causes (minimal view exists)
+- [-] Suggested solutions (minimal view exists)
 - [ ] Stack trace viewer
 - [ ] Copy actions
+- [ ] Two-column layout, Original Error section
 
 ## Phase 5 — History
 - [ ] LocalStorage
@@ -51,8 +54,8 @@ Future AI features are NOT part of this roadmap. See `docs/FUTURE_FEATURES.md`.
 - [ ] Clear all
 
 ## Phase 6 — Quality
-- [ ] Unit tests (input utils tested so far)
-- [ ] Error pattern tests
+- [-] Unit tests (input utils + engine tested so far)
+- [x] Error pattern tests (each pattern must match its own sample)
 - [ ] Parser tests
 - [ ] Responsive checks
 - [ ] Accessibility

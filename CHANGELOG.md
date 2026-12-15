@@ -11,5 +11,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer.
 - Light and dark theme, responsive layout.
 - Documentation set (CLAUDE.md, docs/, ROADMAP.md).
 
+- Rule-based analysis engine: 37 error patterns (React, .NET/C#, Node.js, JavaScript/TypeScript, Python, Java, PHP, SQL, HTTP 404/500) and technology detection.
+- Analyze button produces a result: summary, facts found in the input, possible causes (marked not verified), solutions, prevention tips, confidence.
+- Unknown errors get generic guidance instead of an invented explanation.
+
 ### Not yet implemented
-- Analysis engine, stack trace parser, results view, history.
+- Stack trace parser, full results view (copy actions, stack viewer), history.
