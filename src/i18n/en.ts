@@ -3,13 +3,14 @@
 export const en = {
   "nav.home": "StackTrace Studio home",
   "nav.history": "History",
-  "nav.soon": "Soon",
-  "nav.historyTitle": "History arrives in a later phase",
+  "nav.historyTitle": "Show previous analyses",
   "nav.theme": "Toggle theme",
   "nav.toLight": "Switch to light theme",
   "nav.toDark": "Switch to dark theme",
   "nav.language": "Language",
 
+  "hero.title": "Understand Errors.",
+  "hero.accent": "Fix Faster.",
   "hero.sub": "Paste your error and let us explain it.",
   "privacy.note": "Everything runs in your browser. Your error text is never uploaded.",
   "examples.label": "Try an example:",
@@ -61,6 +62,20 @@ export const en = {
   "fact.framesValue": "{n} found, {m} in non-library code",
   "fact.firstUserFrame": "First non-library frame",
   "fact.firstUserFrameValue": "{loc} in {fn}",
+
+  "history.title": "History",
+  "history.back": "Back",
+  "history.privacy": "Saved only in this browser (LocalStorage). Nothing is uploaded.",
+  "history.count": "{n} saved",
+  "history.empty": "No saved analyses yet. Analyze an error and it will show up here.",
+  "history.openAria": "Open analysis: {title}",
+  "history.delete": "Delete",
+  "history.deleteAria": "Delete from history: {title}",
+  "history.clearAll": "Clear all",
+  "history.confirmClear": "Delete all {n} entries?",
+  "history.confirmYes": "Yes, delete all",
+  "history.cancel": "Cancel",
+  "history.untitled": "(untitled)",
 } as const;
 
 export type Key = keyof typeof en;

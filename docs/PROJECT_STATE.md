@@ -1,6 +1,6 @@
 # Project State
 
-Last updated: 2026-12-15 (end of Phase 4 / i18n session)
+Last updated: 2026-12-15 (end of Phase 5 session)
 
 ## Commands
 - `npm install` · `npm run dev` · `npm run build` (typecheck + build) · `npm test` · `npm run preview`
@@ -19,12 +19,12 @@ Last updated: 2026-12-15 (end of Phase 4 / i18n session)
 - i18n: `src/i18n/` (en.ts is the source of keys, tr.ts must match; `useI18n()` gives `t`, `lang`, `setLang`). Language saved as `sts.lang`.
 - Analysis texts: English lives on each pattern; Turkish in `analyzer/locale/tr/*.ts` keyed by pattern id. `analyze(input, lang)` is deterministic, so the UI re-runs it on language change.
 - `ErrorAnalysis.facts` is structured (`Fact {kind, value, detail}`); labels come from the dictionaries.
-- Tests (161): input utils, engine, parser, locale (translation parity), dictionaries.
+- History: `src/services/historyStorage.ts` (key `sts.history.v1`, `{version, entries}`; stores original input + title snapshot + technology + timestamp; max 50 entries / 400k chars; dedupes identical input; never throws). UI in `src/features/history/HistoryPanel.tsx`, opened from the header button (state lives in `App`, rendered by `HomePage`). Saved when Analyze is clicked; opening an entry re-runs `analyze` and does not re-save.
+- Tests (174): input utils, engine, parser, locale (translation parity), dictionaries, history storage.
 - README rewritten for GitHub (badges, feature table, example, roadmap, contributing). Placeholder comment at the top for a screenshot.
 
 ## What does NOT exist yet
-- History (Phase 5). Quality pass (Phase 6).
-- History button in the header is disabled ("Soon").
+- Quality pass (Phase 6). No component tests.
 
 ## Dependencies
 Runtime: react, react-dom, lucide-react. Dev: vite, @vitejs/plugin-react, typescript, vitest, @types/react(-dom).

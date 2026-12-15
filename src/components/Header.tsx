@@ -6,9 +6,11 @@ import { LanguageToggle } from "./LanguageToggle";
 interface Props {
   theme: Theme;
   onToggleTheme: () => void;
+  historyOpen: boolean;
+  onToggleHistory: () => void;
 }
 
-export function Header({ theme, onToggleTheme }: Props) {
+export function Header({ theme, onToggleTheme, historyOpen, onToggleHistory }: Props) {
   const { t } = useI18n();
   return (
     <header className="header">
@@ -20,11 +22,16 @@ export function Header({ theme, onToggleTheme }: Props) {
           <span className="brand__name">StackTrace Studio</span>
         </a>
         <nav className="header__actions">
-          {/* History arrives in Phase 5, so the button is intentionally disabled. */}
-          <button className="btn btn--ghost" disabled title={t("nav.historyTitle")}>
+          <button
+            type="button"
+            className="btn btn--ghost"
+            onClick={onToggleHistory}
+            aria-pressed={historyOpen}
+            aria-label={t("nav.history")}
+            title={t("nav.historyTitle")}
+          >
             <History size={16} />
             <span className="hide-sm">{t("nav.history")}</span>
-            <span className="pill">{t("nav.soon")}</span>
           </button>
           <LanguageToggle />
           <button

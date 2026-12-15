@@ -58,11 +58,12 @@ Future AI features are NOT part of this roadmap. See `docs/FUTURE_FEATURES.md`.
 - [ ] More languages (the structure allows it: `src/i18n/`, `analyzer/locale/`)
 
 ## Phase 5 — History
-- [ ] LocalStorage
-- [ ] History listing
-- [ ] Previous analysis
-- [ ] Delete history
-- [ ] Clear all
+- [x] LocalStorage (`services/historyStorage.ts`: versioned key, corrupt-data and quota handling, 50 entries / size cap)
+- [x] History listing
+- [x] Previous analysis (re-analyzed from the stored input in the current language)
+- [x] Delete history
+- [x] Clear all (with inline confirmation)
+- [ ] Manual browser check of the history screen (not done yet)
 
 ## Phase 6 — Quality
 - [-] Unit tests (input utils, engine, parser tested so far; no component tests)

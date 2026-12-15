@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { ClipboardPaste, Eraser, Sparkles, TriangleAlert } from "lucide-react";
+import { ClipboardPaste, Eraser, TriangleAlert } from "lucide-react";
 import { useI18n } from "../../i18n";
 import { MAX_CHARS, getInputStatus } from "../../utils/input";
 
@@ -91,7 +91,7 @@ export function ErrorInput({ value, onChange, onAnalyze }: Props) {
           )}
         </div>
         <button className="btn btn--primary" onClick={onAnalyze} disabled={!canAnalyze}>
-          <Sparkles size={16} /> {t("input.analyze")}
+          {t("input.analyze")}
           <kbd className="hide-sm">Ctrl ↵</kbd>
         </button>
       </div>

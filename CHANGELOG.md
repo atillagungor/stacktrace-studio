@@ -18,6 +18,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: SemVer.
 - Stack trace parser: extracts function, file, line and column from V8 (Chrome/Node), Firefox/Safari, Python, Java/Kotlin, .NET and PHP traces and compiler locations. Marks library frames and reports the first frame in your own code.
 - Stack trace list in the result view.
 - README rewritten for GitHub.
+- History: analyses are saved in this browser (LocalStorage, max 50 entries, same input is not stored twice). Open a past analysis (re-analyzed in the current language), delete one entry, or clear all with confirmation.
 
 - New result screen: hero card with severity, numbered solution steps, collapsible causes and prevention, stack viewer that highlights your first own-code frame and collapses library frames, found-in-input facts, collapsed original error. Two columns on desktop, one on mobile. The input screen is replaced by the result, with a back button.
 - Copy buttons per section and "Copy as Markdown" for the whole analysis.

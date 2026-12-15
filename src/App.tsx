@@ -5,6 +5,7 @@ import { applyTheme, getInitialTheme, type Theme } from "./utils/theme";
 
 export default function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
   function toggleTheme() {
     const next: Theme = theme === "dark" ? "light" : "dark";
@@ -14,8 +15,8 @@ export default function App() {
 
   return (
     <>
-      <Header theme={theme} onToggleTheme={toggleTheme} />
-      <HomePage />
+      <Header theme={theme} onToggleTheme={toggleTheme} historyOpen={historyOpen} onToggleHistory={() => setHistoryOpen((o) => !o)} />
+      <HomePage historyOpen={historyOpen} onCloseHistory={() => setHistoryOpen(false)} />
     </>
   );
 }
